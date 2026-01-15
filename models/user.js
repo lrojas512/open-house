@@ -8,6 +8,7 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
+    select: false, // this field is not returned by default to dselect or finds
   },
 });
 
@@ -20,5 +21,9 @@ userSchema.pre('save', function (next) {
   }
   next();
 });
+userSchema.pre('find', function(){
+  delete this.password;
+})
+
 
 module.exports = User;
